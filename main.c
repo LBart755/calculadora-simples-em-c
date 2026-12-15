@@ -29,15 +29,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <stdio.h>
 
 /* Potenciação sem math.h */
-int power(int base, int expo){ 
-	float result = 1, i; 
-
-	for(i = 1;i <= expo;i = i + 1){
-		result *= base;
-	}
-
-	return result; 
-}
+int power(int, int);
 
 int main(void){
 	int a, b;
@@ -99,8 +91,8 @@ int main(void){
 				puts("A e B devem ser inteiros");
 				puts("'o' é o operador");
 				break;
-			case 'L':
-			case 'l': /* Lista de operadores */
+			case 'L': /* Lista de operadores */
+			case 'l': 
 				puts("Soma: '+'");
 				puts("Subtração: '-' ou '_'");
 				puts("Produto: '*', '.', 'x' ou 'X'");
@@ -111,7 +103,17 @@ int main(void){
 				break;
 			default:; /* Pula para o final do código, sair é o padrão */
 		}
-	}while(esco != 'S' || esco != 's');
+	}while(esco != 'S' && esco != 's');
 
 	return 0;
+}
+
+int power(int base, int expo){ 
+	int result = 1, i; 
+
+	for(i = 1;i <= expo;i = i + 1){
+		result *= base;
+	}
+
+	return result; 
 }
